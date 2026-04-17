@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import { useTheme, type Theme } from '@/app/theme-context'
 import { Button } from '@/components/ui/button'
 import {
@@ -18,7 +19,14 @@ const themes: { value: Theme; label: string; icon: React.ReactNode }[] = [
 ]
 
 export function ThemeSwitcher() {
+  const [mounted, setMounted] = useState(false)
   const { theme, setTheme } = useTheme()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) return <div className="w-24 h-9" />
 
   return (
     <DropdownMenu>
