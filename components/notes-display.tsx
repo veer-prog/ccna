@@ -1,6 +1,5 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import { useTheme } from '@/app/theme-context'
 
 interface NotesDisplayProps {
@@ -9,14 +8,7 @@ interface NotesDisplayProps {
 }
 
 export function NotesDisplay({ content, title }: NotesDisplayProps) {
-  const [mounted, setMounted] = useState(false)
   const { theme } = useTheme()
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) return <div className="flex-1" />
 
   return (
     <div className="flex-1 overflow-hidden flex flex-col">
